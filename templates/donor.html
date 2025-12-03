@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Donate Food</title>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='donor.css') }}">
+</head>
+
+<body onload="getDonorLocation()">
+
+<div class="wrapper">
+
+    <!-- LEFT PANEL IMAGE -->
+    <div class="left-panel">
+        <img src="{{ url_for('static', filename='food_donation.jpg') }}" alt="Food Donation">
+        <div class="overlay-text">
+            <h1>Share Food, Spread Happiness</h1>
+            <p>Your extra food can save a life today.</p>
+        </div>
+    </div>
+
+    <!-- RIGHT PANEL FORM -->
+    <div class="right-panel">
+        <h2 class="title"><i class="fa-solid fa-bowl-food"></i> Donate Food</h2>
+        <p class="subtitle">Provide details of your free food donation</p>
+
+        {% if success %}
+            <div class="alert-success">
+                <i class="fa fa-check-circle"></i> {{ success }}
+            </div>
+        {% endif %}
+        {% if error %}
+            <div class="alert-error">
+                <i class="fa fa-exclamation-circle"></i> {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="form">
+
+            <input type="hidden" id="pickup_lat" name="pickup_lat">
+            <input type="hidden" id="pickup_lng" name="pickup_lng">
+
+            <div class="field">
+                <label><i class="fa fa-phone"></i> Contact Number</label>
+                <input type="text" name="contact" placeholder="Enter contact number" 
+                       value="{{ donor.contact if donor else '' }}" required>
+            </div>
+
+            <div class="field">
+                <label><i class="fa fa-map-marker-alt"></i> Pickup Location</label>
+                <input type="text" name="location" placeholder="Enter pickup location" required>
+            </div>
+
+            <div class="field">
+                <label><i class="fa fa-utensils"></i> Food Type</label>
+                <input type="text" name="food_type" placeholder="E.g., Rice, Roti, Sandwich" required>
+            </div>
+
+            <div class="field">
+                <label><i class="fa fa-box"></i> Quantity</label>
+                <input type="text" name="quantity" placeholder="E.g., 20 Plates" required>
+            </div>
+
+            <div class="field">
+                <label><i class="fa fa-clock"></i> Pickup Time</label>
+                <input type="text" name="pickup_time" placeholder="E.g., 12:30 PM" required>
+            </div>
+
+            <button class="btn-submit" type="submit">
+                <i class="fa-solid fa-paper-plane"></i> Submit Donation
+            </button>
+        </form>
+
+        <hr>
+
+        <!-- PREVIOUS DONATIONS -->
+        <h3>Your Previous Donations</h3>
+        <div class="scroll-box">
+            {% if donations %}
+                {% for d in donations %}
+                    <div class="card">
+                        <p><strong>🍛 {{ d.food_type }}</strong> • {{ d.quantity }}</p>
+                        <p>📍 {{ d.location }}</p>
+                        <p>⏱ Pickup: {{ d.pickup_time }}</p>
+                        <p>Status: <span class="status {{ d.status|lower }}">{{ d.status }}</span></p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No donations yet.</p>
+            {% endif %}
+        </div>
+
+        <a href="/home" class="back-link">
+            <i class="fa fa-arrow-left"></i> Back to Home
+        </a>
+
+    </div>
+</div>
+
+<script>
+function getDonorLocation() {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            document.getElementById("pickup_lat").value = pos.coords.latitude;
+            document.getElementById("pickup_lng").value = pos.coords.longitude;
+        }
+    );
+}
+</script>
+
+</body>
+</html>

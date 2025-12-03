@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        // Show/hide volunteer extra fields
+        function toggleVolunteerFields() {
+            const role = document.getElementById('role').value;
+            const volunteerFields = document.getElementById('volunteerFields');
+            if (role === 'volunteer') {
+                volunteerFields.style.display = 'block';
+            } else {
+                volunteerFields.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📝 Register</h1>
+    <p class="subtitle">Create an account to join FoodConnect.</p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+        <div class="success">{{ success }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <!-- Username -->
+        <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input type="text" name="username" placeholder="Username" required>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <!-- Role -->
+        <div class="input-group">
+            <i class="fa fa-user-tag"></i>
+            <select name="role" id="role" onchange="toggleVolunteerFields()" required>
+                <option value="">Select Role</option>
+                <option value="donor">Donor</option>
+                <option value="ngo">NGO</option>
+                <option value="volunteer">Volunteer</option>
+            </select>
+        </div>
+
+        <!-- Volunteer Extra Fields -->
+        <div id="volunteerFields" style="display: none;">
+            <div class="input-group">
+                <i class="fa fa-phone"></i>
+                <input type="text" name="contact" placeholder="Contact Number">
+            </div>
+
+            <div class="input-group">
+                <i class="fa fa-motorcycle"></i>
+                <select name="vehicle_type">
+                    <option value="">Select Vehicle Type</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Car">Car</option>
+                    <option value="Foot">Foot</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <i class="fa fa-car"></i>
+                <input type="text" name="vehicle_number" placeholder="Vehicle Number">
+            </div>
+            <div class="input-group">
+                <i class="fa fa-id-card"></i>
+                <input type="text" name="aadhar_number" placeholder="Aadhar Number">
+            </div>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <a href="/" class="back-btn"><i class="fa fa-arrow-left"></i> Back to Login</a>
+
+</div>
+
+</body>
+</html>

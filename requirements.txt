@@ -1,0 +1,11 @@
+Flask
+SQLAlchemy
+pandas
+numpy
+scikit-learn
+joblib
+python-dotenv
+geopy
+psycopg2-binary
+Werkzeug
+requests

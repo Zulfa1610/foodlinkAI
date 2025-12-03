@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Invitations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>📨 Invitations</h1>
+    <p class="subtitle">Pending requests and approvals.</p>
+
+    {% for invite in invitations %}
+    <div class="card">
+        <p>Invitation from: {{ invite.from_user }}</p>
+        <p>Status: {{ invite.status }}</p>
+        {% if invite.status == 'Pending' %}
+        <a href="/invitations?action=accept&id={{ invite.id }}" class="deliver-btn">Accept</a>
+        <a href="/invitations?action=reject&id={{ invite.id }}" class="deliver-btn" style="background:red;">Reject</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <a href="/home" class="back-btn"><i class="fa fa-arrow-left"></i> Back to Home</a>
+</div>
+</body>
+</html>

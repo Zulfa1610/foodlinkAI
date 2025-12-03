@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Achievements</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>🏆 Achievements</h1>
+    <p class="subtitle">Your milestones and performance badges.</p>
+
+    {% for achievement in achievements %}
+    <div class="card">
+        <p>{{ achievement.title }}</p>
+        <p>{{ achievement.description }}</p>
+    </div>
+    {% else %}
+    <div class="card">
+        <p>No achievements yet.</p>
+    </div>
+    {% endfor %}
+
+    <a href="/home" class="back-btn"><i class="fa fa-arrow-left"></i> Back to Home</a>
+</div>
+</body>
+</html>

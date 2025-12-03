@@ -1,0 +1,377 @@
+[
+  {
+    "district": "Ariyalur",
+    "areas": [
+      {"area": "Ariyalur Town", "lat": 11.1398, "lng": 79.2925, "poverty_score": 0.75},
+      {"area": "Jayankondam", "lat": 11.2140, "lng": 79.3640, "poverty_score": 0.72},
+      {"area": "Sendurai", "lat": 11.2628, "lng": 79.2706, "poverty_score": 0.70},
+      {"area": "Udaiyarpalayam", "lat": 11.1745, "lng": 79.3211, "poverty_score": 0.73}
+    ]
+  },
+  {
+    "district": "Chengalpattu",
+    "areas": [
+      {"area": "Chengalpattu Town", "lat": 12.6905, "lng": 79.9959, "poverty_score": 0.60},
+      {"area": "Tambaram", "lat": 12.9249, "lng": 80.1275, "poverty_score": 0.58},
+      {"area": "Pallavaram", "lat": 12.9675, "lng": 80.1491, "poverty_score": 0.55},
+      {"area": "Thiruporur", "lat": 12.7441, "lng": 80.1951, "poverty_score": 0.62}
+    ]
+  },
+  {
+    "district": "Chennai",
+    "areas": [
+      {"area": "T. Nagar", "lat": 13.0418, "lng": 80.2337, "poverty_score": 0.30},
+      {"area": "Anna Nagar", "lat": 13.0878, "lng": 80.2101, "poverty_score": 0.32},
+      {"area": "Kodambakkam", "lat": 13.0486, "lng": 80.2208, "poverty_score": 0.33},
+      {"area": "Royapuram", "lat": 13.1023, "lng": 80.2924, "poverty_score": 0.35}
+    ]
+  },
+  {
+    "district": "Coimbatore",
+    "areas": [
+      {"area": "Coimbatore City", "lat": 11.0168, "lng": 76.9558, "poverty_score": 0.45},
+      {"area": "Pollachi", "lat": 10.6581, "lng": 77.0082, "poverty_score": 0.48},
+      {"area": "Mettupalayam", "lat": 11.2997, "lng": 76.9346, "poverty_score": 0.46},
+      {"area": "Sulur", "lat": 10.9081, "lng": 77.1250, "poverty_score": 0.50}
+    ]
+  },
+  {
+    "district": "Cuddalore",
+    "areas": [
+      {"area": "Cuddalore Town", "lat": 11.7481, "lng": 79.7717, "poverty_score": 0.65},
+      {"area": "Panruti", "lat": 11.7766, "lng": 79.5536, "poverty_score": 0.67},
+      {"area": "Neyveli", "lat": 11.6090, "lng": 79.4862, "poverty_score": 0.60},
+      {"area": "Chidambaram", "lat": 11.3993, "lng": 79.6932, "poverty_score": 0.64}
+    ]
+  },
+
+  {
+    "district": "Dharmapuri",
+    "areas": [
+      {"area": "Dharmapuri Town", "lat": 12.1215, "lng": 78.2144, "poverty_score": 0.80},
+      {"area": "Hosur", "lat": 12.7409, "lng": 77.8253, "poverty_score": 0.70},
+      {"area": "Harur", "lat": 12.0524, "lng": 78.4803, "poverty_score": 0.78},
+      {"area": "Palacode", "lat": 12.3070, "lng": 78.0740, "poverty_score": 0.76}
+    ]
+  },
+
+  {
+    "district": "Dindigul",
+    "areas": [
+      {"area": "Dindigul Town", "lat": 10.3677, "lng": 77.9990, "poverty_score": 0.70},
+      {"area": "Palani", "lat": 10.4503, "lng": 77.5204, "poverty_score": 0.68},
+      {"area": "Oddanchatram", "lat": 10.4830, "lng": 77.7500, "poverty_score": 0.71},
+      {"area": "Nilakottai", "lat": 10.1650, "lng": 77.9983, "poverty_score": 0.72}
+    ]
+  },
+
+  {
+    "district": "Erode",
+    "areas": [
+      {"area": "Erode Town", "lat": 11.3400, "lng": 77.7200, "poverty_score": 0.55},
+      {"area": "Gobichettipalayam", "lat": 11.4551, "lng": 77.4425, "poverty_score": 0.57},
+      {"area": "Sathyamangalam", "lat": 11.5050, "lng": 77.2386, "poverty_score": 0.56},
+      {"area": "Bhavani", "lat": 11.4455, "lng": 77.6845, "poverty_score": 0.58}
+    ]
+  },
+
+  {
+    "district": "Kallakurichi",
+    "areas": [
+      {"area": "Kallakurichi Town", "lat": 11.7333, "lng": 78.9600, "poverty_score": 0.68},
+      {"area": "Tirukoilur", "lat": 11.9667, "lng": 79.2021, "poverty_score": 0.70},
+      {"area": "Chinnasalem", "lat": 11.6333, "lng": 78.9000, "poverty_score": 0.67},
+      {"area": "Sankarapuram", "lat": 12.1167, "lng": 78.8500, "poverty_score": 0.69}
+    ]
+  },
+
+  {
+    "district": "Kancheepuram",
+    "areas": [
+      {"area": "Kancheepuram Town", "lat": 12.8342, "lng": 79.7059, "poverty_score": 0.50},
+      {"area": "Sriperumbudur", "lat": 12.9680, "lng": 79.9460, "poverty_score": 0.52},
+      {"area": "Uthiramerur", "lat": 12.6100, "lng": 79.7500, "poverty_score": 0.53},
+      {"area": "Walajabad", "lat": 12.7900, "lng": 79.8300, "poverty_score": 0.54}
+    ]
+  },
+
+  {
+    "district": "Karur",
+    "areas": [
+      {"area": "Karur Town", "lat": 10.9510, "lng": 78.0800, "poverty_score": 0.62},
+      {"area": "Kulithalai", "lat": 10.9345, "lng": 78.4138, "poverty_score": 0.63},
+      {"area": "Aravakurichi", "lat": 10.7225, "lng": 77.9920, "poverty_score": 0.61},
+      {"area": "Pugalur", "lat": 11.1083, "lng": 78.0500, "poverty_score": 0.64}
+    ]
+  },
+
+  {
+    "district": "Krishnagiri",
+    "areas": [
+      {"area": "Krishnagiri Town", "lat": 12.5190, "lng": 78.2130, "poverty_score": 0.77},
+      {"area": "Hosur", "lat": 12.7409, "lng": 77.8253, "poverty_score": 0.70},
+      {"area": "Denkanikottai", "lat": 12.5312, "lng": 77.8220, "poverty_score": 0.75},
+      {"area": "Pochampalli", "lat": 12.3020, "lng": 78.3330, "poverty_score": 0.76}
+    ]
+  },
+
+  {
+    "district": "Madurai",
+    "areas": [
+      {"area": "Madurai City", "lat": 9.9252, "lng": 78.1198, "poverty_score": 0.58},
+      {"area": "Melur", "lat": 10.0336, "lng": 78.3387, "poverty_score": 0.60},
+      {"area": "Thirumangalam", "lat": 9.8200, "lng": 77.9830, "poverty_score": 0.59},
+      {"area": "Usilampatti", "lat": 9.9700, "lng": 77.7860, "poverty_score": 0.61}
+    ]
+  },
+
+  {
+    "district": "Mayiladuthurai",
+    "areas": [
+      {"area": "Mayiladuthurai Town", "lat": 11.1035, "lng": 79.6524, "poverty_score": 0.66},
+      {"area": "Sirkazhi", "lat": 11.2406, "lng": 79.7352, "poverty_score": 0.64},
+      {"area": "Kuthalam", "lat": 11.1090, "lng": 79.6000, "poverty_score": 0.65},
+      {"area": "Tharangambadi", "lat": 11.0281, "lng": 79.8550, "poverty_score": 0.67}
+    ]
+  },
+
+  {
+    "district": "Nagapattinam",
+    "areas": [
+      {"area": "Nagapattinam Town", "lat": 10.7705, "lng": 79.8456, "poverty_score": 0.70},
+      {"area": "Vedaranyam", "lat": 10.3701, "lng": 79.8504, "poverty_score": 0.72},
+      {"area": "Kilvelur", "lat": 10.7650, "lng": 79.6500, "poverty_score": 0.69},
+      {"area": "Thirukkuvalai", "lat": 10.7200, "lng": 79.7830, "poverty_score": 0.71}
+    ]
+  },
+
+  {
+    "district": "Kanyakumari",
+    "areas": [
+      {"area": "Nagercoil", "lat": 8.1833, "lng": 77.4110, "poverty_score": 0.55},
+      {"area": "Kanyakumari Town", "lat": 8.0883, "lng": 77.5385, "poverty_score": 0.56},
+      {"area": "Marthandam", "lat": 8.3167, "lng": 77.2167, "poverty_score": 0.54},
+      {"area": "Boothapandi", "lat": 8.2500, "lng": 77.4330, "poverty_score": 0.57}
+    ]
+  },
+
+  {
+    "district": "Namakkal",
+    "areas": [
+      {"area": "Namakkal Town", "lat": 11.2185, "lng": 78.1672, "poverty_score": 0.60},
+      {"area": "Rasipuram", "lat": 11.4597, "lng": 78.1866, "poverty_score": 0.59},
+      {"area": "Tiruchengode", "lat": 11.3800, "lng": 77.9000, "poverty_score": 0.62},
+      {"area": "Paramathi", "lat": 11.0677, "lng": 78.0165, "poverty_score": 0.61}
+    ]
+  },
+
+  {
+    "district": "Nilgiris",
+    "areas": [
+      {"area": "Ooty", "lat": 11.4064, "lng": 76.6950, "poverty_score": 0.50},
+      {"area": "Coonoor", "lat": 11.3526, "lng": 76.7955, "poverty_score": 0.52},
+      {"area": "Kotagiri", "lat": 11.4211, "lng": 76.8603, "poverty_score": 0.53},
+      {"area": "Gudalur", "lat": 11.5022, "lng": 76.4945, "poverty_score": 0.54}
+    ]
+  },
+
+  {
+    "district": "Perambalur",
+    "areas": [
+      {"area": "Perambalur Town", "lat": 11.2266, "lng": 78.8649, "poverty_score": 0.65},
+      {"area": "Veppanthattai", "lat": 11.3000, "lng": 78.7500, "poverty_score": 0.64},
+      {"area": "Alathur", "lat": 11.2833, "lng": 78.9500, "poverty_score": 0.66},
+      {"area": "Kunnam", "lat": 11.2167, "lng": 79.0167, "poverty_score": 0.67}
+    ]
+  },
+
+  {
+    "district": "Pudukkottai",
+    "areas": [
+      {"area": "Pudukkottai Town", "lat": 10.3800, "lng": 78.8200, "poverty_score": 0.72},
+      {"area": "Aranthangi", "lat": 10.1720, "lng": 79.0596, "poverty_score": 0.70},
+      {"area": "Keeranur", "lat": 10.5560, "lng": 78.6435, "poverty_score": 0.71},
+      {"area": "Illupur", "lat": 10.5000, "lng": 78.8000, "poverty_score": 0.73}
+    ]
+  },
+
+  {
+    "district": "Ramanathapuram",
+    "areas": [
+      {"area": "Ramanathapuram Town", "lat": 9.3836, "lng": 78.8306, "poverty_score": 0.75},
+      {"area": "Paramakudi", "lat": 9.5490, "lng": 78.5910, "poverty_score": 0.73},
+      {"area": "Rameswaram", "lat": 9.2880, "lng": 79.3129, "poverty_score": 0.72},
+      {"area": "Thiruvadanai", "lat": 9.6100, "lng": 79.0500, "poverty_score": 0.74}
+    ]
+  },
+
+  {
+    "district": "Ranipet",
+    "areas": [
+      {"area": "Ranipet Town", "lat": 12.9432, "lng": 79.3903, "poverty_score": 0.63},
+      {"area": "Walajapet", "lat": 12.9221, "lng": 79.3947, "poverty_score": 0.62},
+      {"area": "Arcot", "lat": 12.9044, "lng": 79.3323, "poverty_score": 0.64},
+      {"area": "Sholinghur", "lat": 13.1186, "lng": 79.4200, "poverty_score": 0.65}
+    ]
+  },
+
+  {
+    "district": "Salem",
+    "areas": [
+      {"area": "Salem City", "lat": 11.6643, "lng": 78.1460, "poverty_score": 0.70},
+      {"area": "Attur", "lat": 11.5942, "lng": 78.6014, "poverty_score": 0.69},
+      {"area": "Omalur", "lat": 11.7275, "lng": 78.0406, "poverty_score": 0.68},
+      {"area": "Mettur", "lat": 11.7990, "lng": 77.8000, "poverty_score": 0.72}
+    ]
+  },
+
+  {
+    "district": "Sivagangai",
+    "areas": [
+      {"area": "Sivagangai Town", "lat": 9.8446, "lng": 78.4833, "poverty_score": 0.68},
+      {"area": "Karaikudi", "lat": 10.0730, "lng": 78.7710, "poverty_score": 0.66},
+      {"area": "Devakottai", "lat": 10.0324, "lng": 78.8217, "poverty_score": 0.67},
+      {"area": "Tirupathur", "lat": 10.1130, "lng": 78.6000, "poverty_score": 0.69}
+    ]
+  },
+
+  {
+    "district": "Tenkasi",
+    "areas": [
+      {"area": "Tenkasi Town", "lat": 8.9640, "lng": 77.3150, "poverty_score": 0.73},
+      {"area": "Sankarankoil", "lat": 9.1730, "lng": 77.5441, "poverty_score": 0.75},
+      {"area": "Courtallam", "lat": 8.9300, "lng": 77.3000, "poverty_score": 0.72},
+      {"area": "Kadayanallur", "lat": 9.0833, "lng": 77.3500, "poverty_score": 0.74}
+    ]
+  },
+
+  {
+    "district": "Thanjavur",
+    "areas": [
+      {"area": "Thanjavur Town", "lat": 10.7870, "lng": 79.1378, "poverty_score": 0.69},
+      {"area": "Kumbakonam", "lat": 10.9601, "lng": 79.3880, "poverty_score": 0.68},
+      {"area": "Pattukkottai", "lat": 10.4238, "lng": 79.3170, "poverty_score": 0.70},
+      {"area": "Orathanadu", "lat": 10.6200, "lng": 79.2000, "poverty_score": 0.71}
+    ]
+  },
+
+  {
+    "district": "Theni",
+    "areas": [
+      {"area": "Theni Town", "lat": 10.0010, "lng": 77.4800, "poverty_score": 0.66},
+      {"area": "Periyakulam", "lat": 10.1200, "lng": 77.5500, "poverty_score": 0.67},
+      {"area": "Bodinayakanur", "lat": 10.0100, "lng": 77.3400, "poverty_score": 0.68},
+      {"area": "Cumbum", "lat": 9.7344, "lng": 77.2966, "poverty_score": 0.69}
+    ]
+  },
+
+  {
+    "district": "Thoothukudi",
+    "areas": [
+      {"area": "Thoothukudi Town", "lat": 8.7642, "lng": 78.1348, "poverty_score": 0.74},
+      {"area": "Kovilpatti", "lat": 9.1711, "lng": 77.8686, "poverty_score": 0.72},
+      {"area": "Tiruchendur", "lat": 8.4971, "lng": 78.1195, "poverty_score": 0.73},
+      {"area": "Ettayapuram", "lat": 9.1500, "lng": 78.0300, "poverty_score": 0.71}
+    ]
+  },
+
+  {
+    "district": "Tiruchirappalli",
+    "areas": [
+      {"area": "Trichy City", "lat": 10.7905, "lng": 78.7047, "poverty_score": 0.67},
+      {"area": "Srirangam", "lat": 10.8644, "lng": 78.6938, "poverty_score": 0.66},
+      {"area": "Lalgudi", "lat": 10.8741, "lng": 78.8192, "poverty_score": 0.68},
+      {"area": "Musiri", "lat": 11.0710, "lng": 78.4440, "poverty_score": 0.69}
+    ]
+  },
+
+  {
+    "district": "Tirunelveli",
+    "areas": [
+      {"area": "Tirunelveli Town", "lat": 8.7139, "lng": 77.7560, "poverty_score": 0.76},
+      {"area": "Ambasamudram", "lat": 8.7050, "lng": 77.4510, "poverty_score": 0.74},
+      {"area": "Nanguneri", "lat": 8.4800, "lng": 77.6000, "poverty_score": 0.77},
+      {"area": "Tenkasi (Shared Region)", "lat": 8.9600, "lng": 77.3200, "poverty_score": 0.75}
+    ]
+  },
+
+  {
+    "district": "Tirupattur",
+    "areas": [
+      {"area": "Tirupattur Town", "lat": 12.5253, "lng": 78.5705, "poverty_score": 0.64},
+      {"area": "Ambur", "lat": 12.7924, "lng": 78.7167, "poverty_score": 0.63},
+      {"area": "Vaniyambadi", "lat": 12.6819, "lng": 78.6200, "poverty_score": 0.62},
+      {"area": "Jolarpettai", "lat": 12.5660, "lng": 78.5730, "poverty_score": 0.65}
+    ]
+  },
+
+  {
+    "district": "Tiruppur",
+    "areas": [
+      {"area": "Tiruppur City", "lat": 11.1080, "lng": 77.3410, "poverty_score": 0.59},
+      {"area": "Avinashi", "lat": 11.1896, "lng": 77.2752, "poverty_score": 0.58},
+      {"area": "Dharapuram", "lat": 10.7398, "lng": 77.5215, "poverty_score": 0.60},
+      {"area": "Udumalaipet", "lat": 10.5800, "lng": 77.2500, "poverty_score": 0.61}
+    ]
+  },
+
+  {
+    "district": "Tiruvallur",
+    "areas": [
+      {"area": "Tiruvallur Town", "lat": 13.2595, "lng": 79.1000, "poverty_score": 0.52},
+      {"area": "Avadi", "lat": 13.1143, "lng": 80.1098, "poverty_score": 0.50},
+      {"area": "Poonamallee", "lat": 13.0483, "lng": 80.1034, "poverty_score": 0.51},
+      {"area": "Gummidipoondi", "lat": 13.4060, "lng": 80.1500, "poverty_score": 0.53}
+    ]
+  },
+
+  {
+    "district": "Tiruvannamalai",
+    "areas": [
+      {"area": "Tiruvannamalai Town", "lat": 12.2253, "lng": 79.0710, "poverty_score": 0.71},
+      {"area": "Arani", "lat": 12.6667, "lng": 79.2833, "poverty_score": 0.70},
+      {"area": "Cheyyar", "lat": 12.6610, "lng": 79.5430, "poverty_score": 0.72},
+      {"area": "Polur", "lat": 12.5000, "lng": 79.1330, "poverty_score": 0.73}
+    ]
+  },
+
+  {
+    "district": "Tiruvarur",
+    "areas": [
+      {"area": "Tiruvarur Town", "lat": 10.7679, "lng": 79.6320, "poverty_score": 0.70},
+      {"area": "Mannargudi", "lat": 10.6660, "lng": 79.4500, "poverty_score": 0.69},
+      {"area": "Nannilam", "lat": 10.9500, "lng": 79.6167, "poverty_score": 0.71},
+      {"area": "Kodavasal", "lat": 10.8500, "lng": 79.5500, "poverty_score": 0.72}
+    ]
+  },
+
+  {
+    "district": "Vellore",
+    "areas": [
+      {"area": "Vellore City", "lat": 12.9165, "lng": 79.1325, "poverty_score": 0.61},
+      {"area": "Gudiyatham", "lat": 12.9440, "lng": 78.8678, "poverty_score": 0.62},
+      {"area": "Katpadi", "lat": 12.9853, "lng": 79.1337, "poverty_score": 0.60},
+      {"area": "Anaicut", "lat": 12.8330, "lng": 78.9000, "poverty_score": 0.63}
+    ]
+  },
+
+  {
+    "district": "Viluppuram",
+    "areas": [
+      {"area": "Viluppuram Town", "lat": 11.9450, "lng": 79.4900, "poverty_score": 0.69},
+      {"area": "Tindivanam", "lat": 12.2340, "lng": 79.6540, "poverty_score": 0.68},
+      {"area": "Kallakurichi (Shared)", "lat": 11.7333, "lng": 78.9600, "poverty_score": 0.67},
+      {"area": "Gingee", "lat": 12.2550, "lng": 79.3990, "poverty_score": 0.70}
+    ]
+  },
+
+  {
+    "district": "Virudhunagar",
+    "areas": [
+      {"area": "Virudhunagar Town", "lat": 9.5900, "lng": 77.9750, "poverty_score": 0.68},
+      {"area": "Sivakasi", "lat": 9.4503, "lng": 77.8026, "poverty_score": 0.67},
+      {"area": "Rajapalayam", "lat": 9.4533, "lng": 77.5533, "poverty_score": 0.69},
+      {"area": "Aruppukkottai", "lat": 9.5071, "lng": 78.0930, "poverty_score": 0.70}
+    ]
+  }
+]

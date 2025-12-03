@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <!-- Header -->
+    <h2 class="profile-title">My Profile</h2>
+    <p class="profile-subtitle">Manage your personal information, contact details and volunteer info.</p>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form class="profile-card" method="POST" enctype="multipart/form-data">
+
+        <!-- PROFILE IMAGE -->
+        <div class="image-section">
+            <img src="{{ url_for('static', filename='uploads/' ~ (user.profile_image if user.profile_image else 'default.png')) }}"
+                 class="profile-img">
+
+            <label class="upload-btn">
+                <i class="fa fa-camera"></i> Change Photo
+                <input type="file" name="profile_image" accept="image/*">
+            </label>
+        </div>
+
+        <!-- USER BASIC INFO -->
+        <div class="section">
+            <h3 class="section-title"><i class="fa fa-user"></i> Personal Details</h3>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="username" value="{{ user.username }}" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ user.phone }}">
+            </div>
+
+            <div class="input-group">
+                <label>Location</label>
+                <input type="text" name="location" value="{{ user.location }}">
+            </div>
+
+            <div class="input-group">
+                <label>Bio</label>
+                <textarea name="bio" rows="3">{{ user.bio }}</textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Preferred Language</label>
+                <select name="language">
+                    <option value="">Select</option>
+                    <option value="English" {% if user.language=='English' %}selected{% endif %}>English</option>
+                    <option value="Tamil" {% if user.language=='Tamil' %}selected{% endif %}>Tamil</option>
+                    <option value="Hindi" {% if user.language=='Hindi' %}selected{% endif %}>Hindi</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- VOLUNTEER INFO -->
+        {% if volunteer %}
+        <div class="section">
+            <h3 class="section-title"><i class="fa fa-motorcycle"></i> Volunteer Information</h3>
+
+            <div class="input-group">
+                <label>Contact Number</label>
+                <input type="text" name="contact" value="{{ volunteer.contact }}">
+            </div>
+
+            <div class="input-group">
+                <label>Vehicle Type</label>
+                <select name="vehicle_type">
+                    <option value="">Select</option>
+                    <option value="Bike" {% if volunteer.vehicle_type=='Bike' %}selected{% endif %}>Bike</option>
+                    <option value="Car" {% if volunteer.vehicle_type=='Car' %}selected{% endif %}>Car</option>
+                    <option value="Foot" {% if volunteer.vehicle_type=='Foot' %}selected{% endif %}>Foot</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Vehicle Number</label>
+                <input type="text" name="vehicle_number" value="{{ volunteer.vehicle_number }}">
+            </div>
+
+            <div class="input-group">
+                <label>Aadhar Number</label>
+                <input type="text" name="aadhar_number" value="{{ volunteer.aadhar_number }}">
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- PASSWORD CHANGE SECTION -->
+        <div class="section">
+            <h3 class="section-title"><i class="fa fa-lock"></i> Change Password</h3>
+
+            <div class="input-group">
+                <label>New Password</label>
+                <input type="password" name="new_password">
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password">
+            </div>
+        </div>
+
+        <!-- SAVE BUTTON -->
+        <button class="save-btn"><i class="fa fa-save"></i> Save Changes</button>
+
+    </form>
+</div>
+
+</body>
+</html>

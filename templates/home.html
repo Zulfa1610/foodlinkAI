@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <!-- Chatbot CSS -->
+    <style>
+        /* Chat Button */
+        #chatbot-button {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #007bff;
+            color: #fff;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.3);
+            z-index: 9999;
+        }
+
+        /* Chat Popup */
+        #chatbot-popup {
+            position: fixed;
+            bottom: 90px;
+            right: 25px;
+            width: 320px;
+            height: 420px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 9999;
+        }
+
+        /* Header */
+        #chat-header {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            font-weight: bold;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        #close-btn {
+            float: right;
+            cursor: pointer;
+        }
+
+        /* Body */
+        #chat-body {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            background: #f7f7f7;
+        }
+
+        /* Input Row */
+        #chat-input-area {
+            padding: 10px;
+            background: #eee;
+            display: flex;
+            gap: 5px;
+        }
+
+        #chat-input {
+            flex: 1;
+            padding: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        #chat-input-area button {
+            padding: 6px 12px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #chat-input-area button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP NAVBAR -->
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-hand-holding-heart"></i> FoodConnect
+        </div>
+
+        <div class="user-box">
+            <span class="welcome-text">Welcome, <strong>{{ username }}</strong></span>
+            <a href="/logout" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </header>
+
+    <!-- PROFILE SUMMARY -->
+    <section class="profile-section">
+        <img src="{{ url_for('static', filename='images/user.png') }}" class="profile-img" alt="Profile">
+
+        <div class="details">
+            <h2>{{ username }}</h2>
+            <p class="role">
+                <i class="fa-solid fa-user-tag"></i>
+                <strong>{{ session['role']|capitalize }}</strong>
+            </p>
+
+            {% if session['role'] == 'volunteer' %}
+            <div class="volunteer-badges">
+                <span><i class="fa-solid fa-id-card"></i> Aadhar Verified</span>
+                <span><i class="fa-solid fa-motorcycle"></i> Vehicle Registered</span>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    {% if session['role'] == 'donor' %}
+    <section class="top-givers-section">
+        <h2 class="menu-heading"><i class="fa-solid fa-ranking-star"></i> Top Givers</h2>
+
+        <div class="givers-list">
+            {% if top_givers %}
+                {% for g in top_givers %}
+                    <div class="giver-card">
+                        <i class="fa-solid fa-user-circle giver-icon"></i>
+                        <div>
+                            <h3>{{ g.username }}</h3>
+                            <p>Total Donations: <strong>{{ g.total }}</strong></p>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No donations yet.</p>
+            {% endif %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Inside the Dashboard Menu section, updated for donor role -->
+<div class="menu-grid">
+    {% if session['role'] == 'donor' %}
+    <a href="/donor" class="menu-card highlight">
+        <i class="fa-solid fa-bowl-food"></i>
+        <h3>Donate Food</h3>
+        <p>Share surplus food & reduce hunger.</p>
+    </a>
+
+    <!-- ⭐ Sell Food Card Added -->
+    <a href="/sell_food" class="menu-card highlight" style="background: #ff6b6b;">
+        <i class="fa-solid fa-coins"></i>
+        <h3>Sell Food</h3>
+        <p>Sell your surplus food with AI price recommendation.</p>
+    </a>
+    {% endif %}
+
+    {% if session['role'] == 'volunteer' %}
+    <a href="/volunteer" class="menu-card highlight">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h3>Volunteer Tasks</h3>
+        <p>View pickups & delivery requests.</p>
+    </a>
+    {% endif %}
+
+    {% if session['role'] == 'ngo' %}
+    <a href="/ngo" class="menu-card highlight">
+        <i class="fa-solid fa-people-group"></i>
+        <h3>Post Requirement</h3>
+        <p>Request food for your community.</p>
+    </a>
+    <a href="/ngo_food_alerts" class="menu-card">
+        <i class="fa-solid fa-bell"></i>
+        <h3>Food Alerts</h3>
+        <p>See available surplus food nearby.</p>
+    </a>
+    {% endif %}
+
+    <!-- Other common menu cards -->
+    <a href="/profile" class="menu-card">
+        <i class="fa-solid fa-user"></i>
+        <h3>Profile</h3>
+        <p>Manage your account & preferences.</p>
+    </a>
+    <a href="/messages" class="menu-card">
+        <i class="fa-solid fa-envelope"></i>
+        <h3>Messages</h3>
+        <p>See your messages & alerts.</p>
+    </a>
+    <a href="/invitations" class="menu-card">
+        <i class="fa-solid fa-user-plus"></i>
+        <h3>Invitations</h3>
+        <p>Requests, approvals & team invites.</p>
+    </a>
+    <a href="/achievements" class="menu-card">
+        <i class="fa-solid fa-trophy"></i>
+        <h3>Achievements</h3>
+        <p>Your badges & earned milestones.</p>
+    </a>
+    <a href="/ratings" class="menu-card">
+        <i class="fa-solid fa-star"></i>
+        <h3>Ratings & Reviews</h3>
+        <p>Performance feedback.</p>
+    </a>
+    <a href="/notifications" class="menu-card">
+        <i class="fa-solid fa-bell"></i>
+        <h3>Notifications</h3>
+        <p>Recent alerts & updates.</p>
+    </a>
+    <a href="/history" class="menu-card">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <h3>Saved Deliveries</h3>
+        <p>Track your past activity.</p>
+    </a>
+</div>
+
+
+    <!-- AI Hunger Heatmap Section -->
+    <section class="ai-hunger-section">
+        <h2 class="menu-heading"><i class="fa-solid fa-map-location-dot"></i> AI Hunger Heatmap (Trichy)</h2>
+        <div id="ai-hunger-map" style="height:500px; border-radius:8px;"></div>
+    </section>
+
+</div>
+
+<!-- Chatbot Button -->
+<div id="chatbot-button" onclick="openChatbot()">💬</div>
+
+<!-- Chatbot Popup -->
+<div id="chatbot-popup">
+    <div id="chat-header">
+        FoodConnect AI
+        <span id="close-btn" onclick="closeChatbot()">✖</span>
+    </div>
+
+    <div id="chat-body"></div>
+
+    <div id="chat-input-area">
+        <input id="chat-input" type="text" placeholder="Type your message...">
+        <button onclick="sendChat()">Send</button>
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    // ---------------- AI Hunger Map ----------------
+    let aiMap = L.map('ai-hunger-map').setView([10.7905, 78.7048], 13); // Trichy center
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(aiMap);
+
+    $.getJSON("/ai/hunger_scores", function(data) {
+        let heatPoints = [];
+
+        data.forEach(area => {
+            heatPoints.push([area.lat, area.lng, area.hunger_score / 10]);
+        });
+
+        if(heatPoints.length > 0){
+            let latlngs = heatPoints.map(p => [p[0], p[1]]);
+            let bounds = L.latLngBounds(latlngs);
+            aiMap.fitBounds(bounds);
+        }
+
+        L.heatLayer(heatPoints, {
+            radius: 40,
+            blur: 25,
+            maxZoom: 16,
+            gradient: {
+                0.0: "green",
+                0.5: "yellow",
+                1.0: "red"
+            }
+        }).addTo(aiMap);
+    });
+
+    // ---------------- Heatmap Legend ----------------
+    let legend = L.control({position: "bottomleft"});
+    legend.onAdd = function() {
+        let div = L.DomUtil.create("div", "heatmap-legend");
+        div.style.background = "#fff";
+        div.style.padding = "10px";
+        div.style.borderRadius = "8px";
+        div.style.boxShadow = "0 2px 6px rgba(0,0,0,0.2)";
+        div.innerHTML = `
+            <strong>Hunger Level</strong>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="background:red;width:20px;height:10px;display:inline-block"></span> High (7-10)</div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="background:yellow;width:20px;height:10px;display:inline-block"></span> Medium (4-6)</div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="background:green;width:20px;height:10px;display:inline-block"></span> Low (0-3)</div>
+        `;
+        return div;
+    };
+    legend.addTo(aiMap);
+
+    // ---------------- Chatbot Functions ----------------
+    function openChatbot() {
+        document.getElementById("chatbot-popup").style.display = "flex";
+    }
+
+    function closeChatbot() {
+        document.getElementById("chatbot-popup").style.display = "none";
+    }
+
+    function sendChat() {
+        let msg = document.getElementById("chat-input").value;
+        if (msg.trim() === "") return;
+
+        let chatBody = document.getElementById("chat-body");
+        chatBody.innerHTML += "<p><b>You:</b> " + msg + "</p>";
+
+        fetch("/chatbot", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ message: msg })
+        })
+        .then(res => res.json())
+        .then(data => {
+            chatBody.innerHTML += "<p><b>AI:</b> " + data.reply + "</p>";
+            chatBody.scrollTop = chatBody.scrollHeight;
+        });
+
+        document.getElementById("chat-input").value = "";
+    }
+</script>
+
+</body>
+</html>

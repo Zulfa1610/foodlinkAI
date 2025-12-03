@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa fa-bowl-food"></i> FoodConnect Admin
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#overview" class="active"><i class="fa fa-tachometer-alt"></i> Overview</a>
+            <a href="#donors"><i class="fa fa-hand-holding-heart"></i> Donors</a>
+            <a href="#ngos"><i class="fa fa-building"></i> NGOs</a>
+            <a href="#volunteers"><i class="fa fa-users"></i> Volunteers</a>
+            <a href="/admin/logout" class="logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- DASHBOARD HEADER -->
+        <header class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <div class="stats">
+                <div class="stat-card">
+                    <h2>Total Users</h2>
+                    <p>{{ total_users }}</p>
+                </div>
+                <div class="stat-card">
+                    <h2>Donors</h2>
+                    <p>{{ donors|length }}</p>
+                </div>
+                <div class="stat-card">
+                    <h2>NGOs</h2>
+                    <p>{{ ngos|length }}</p>
+                </div>
+                <div class="stat-card">
+                    <h2>Volunteers</h2>
+                    <p>{{ volunteers|length }}</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- DONORS TABLE -->
+        <section id="donors" class="dashboard-section">
+            <h2>Donors</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Registered At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for donor in donors %}
+                        <tr>
+                            <td>{{ donor.id }}</td>
+                            <td>{{ donor.username }}</td>
+                            <td>{{ donor.created_at.strftime("%d-%m-%Y") if donor.created_at else "N/A" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- NGOs TABLE -->
+        <section id="ngos" class="dashboard-section">
+            <h2>NGOs</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Registered At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ngo in ngos %}
+                        <tr>
+                            <td>{{ ngo.id }}</td>
+                            <td>{{ ngo.username }}</td>
+                            <td>{{ ngo.created_at.strftime("%d-%m-%Y") if ngo.created_at else "N/A" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VOLUNTEERS TABLE -->
+        <section id="volunteers" class="dashboard-section">
+            <h2>Volunteers</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Contact</th>
+                            <th>Vehicle</th>
+                            <th>Vehicle No.</th>
+                            <th>Aadhar</th>
+                            <th>Registered At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for vol in volunteers %}
+                        <tr>
+                            <td>{{ vol.id }}</td>
+                            <td>{{ vol.username }}</td>
+                            <td>{{ vol.volunteer.contact if vol.volunteer else "N/A" }}</td>
+                            <td>{{ vol.volunteer.vehicle_type if vol.volunteer else "N/A" }}</td>
+                            <td>{{ vol.volunteer.vehicle_number if vol.volunteer else "N/A" }}</td>
+                            <td>{{ vol.volunteer.aadhar_number if vol.volunteer else "N/A" }}</td>
+                            <td>{{ vol.created_at.strftime("%d-%m-%Y") if vol.created_at else "N/A" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

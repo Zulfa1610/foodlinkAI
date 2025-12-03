@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Notifications</title>
+
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Notification CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='notification.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fa fa-bell"></i> Notifications</h1>
+            <a href="/home" class="btn-back"><i class="fa fa-arrow-left"></i> Back to Home</a>
+        </header>
+
+        <main>
+            {% if notifications %}
+                <ul class="notification-list">
+                    {% for note in notifications %}
+                        <li class="notification-card {% if note.role == 'donor' %}donor{% elif note.role == 'volunteer' %}volunteer{% else %}ngo{% endif %}">
+                            <div class="notification-header">
+                                <span class="role">{{ note.role | capitalize }}</span>
+                                <span class="time">{{ note.created_at.strftime('%d %b %Y %H:%M') }}</span>
+                            </div>
+                            <div class="notification-message">
+                                <i class="fa fa-info-circle"></i> {{ note.message }}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="no-notifications">
+                    <i class="fa fa-bell-slash"></i>
+                    <p>No notifications yet.</p>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

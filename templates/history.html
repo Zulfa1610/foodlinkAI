@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Delivery History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>📦 Delivery / Donation History</h1>
+    <p class="subtitle">View your completed donations and deliveries.</p>
+
+    {% for h in history %}
+    <div class="card">
+        <p>Food: {{ h.food_type }} • {{ h.quantity }}</p>
+        <p>Location: {{ h.location }}</p>
+        <p>Delivered by: {{ h.volunteer or 'Self' }}</p>
+        <p>Date: {{ h.delivered_time.strftime('%d-%m-%Y %H:%M') }}</p>
+    </div>
+    {% else %}
+    <div class="card">
+        <p>No history available.</p>
+    </div>
+    {% endfor %}
+
+    <a href="/home" class="back-btn"><i class="fa fa-arrow-left"></i> Back to Home</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Ratings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>⭐ Ratings & Reviews</h1>
+    <p class="subtitle">See your feedback and service ratings.</p>
+
+    {% for rating in ratings %}
+    <div class="card">
+        <p>Reviewer: {{ rating.reviewer }}</p>
+        <p>Rating: {{ rating.rating }}/5</p>
+        <p>Comment: {{ rating.comment }}</p>
+        <p>Date: {{ rating.date }}</p>
+    </div>
+    {% else %}
+    <div class="card">
+        <p>No ratings yet.</p>
+    </div>
+    {% endfor %}
+
+    <a href="/home" class="back-btn"><i class="fa fa-arrow-left"></i> Back to Home</a>
+</div>
+</body>
+</html>

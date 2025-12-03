@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Welcome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav>
+        <div class="logo">
+            <i class="fa fa-bowl-food"></i> FoodConnect
+        </div>
+        <div class="nav-links">
+            <a href="/login" class="btn">Login</a>
+            <a href="/register" class="btn btn-primary">Register</a>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>🍽️ Connect. Share. Feed.</h1>
+        <p>Join FoodConnect today and help reduce food waste by donating or delivering surplus food to those in need.</p>
+        <div class="hero-buttons">
+            <a href="/register" class="btn btn-primary">Get Started</a>
+            <a href="/login" class="btn">Login</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='images/hero-food.png') }}" alt="Food Donation">
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Why FoodConnect?</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <i class="fa fa-hand-holding-heart fa-3x"></i>
+            <h3>Help Communities</h3>
+            <p>Deliver surplus food to NGOs and people in need efficiently.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa fa-bolt fa-3x"></i>
+            <h3>Fast & Easy</h3>
+            <p>Donate or pick up food with just a few clicks using our intuitive dashboard.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa fa-users fa-3x"></i>
+            <h3>Join Volunteers</h3>
+            <p>Collaborate with like-minded volunteers to make a bigger impact.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 FoodConnect. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f8fb;
+}
+
+.header {
+    background: #34495e;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+}
+
+.back-btn {
+    background: #e74c3c;
+    padding: 8px 14px;
+    border-radius: 7px;
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding-top: 25px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+/* INVITATION CARD */
+.inv-card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #ddd;
+    transition: 0.2s;
+}
+
+.inv-card:hover {
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.left h3 {
+    margin: 0 0 10px;
+    color: #2980b9;
+}
+
+.left p {
+    margin: 5px 0;
+}
+
+.right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.accept, .reject {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px 0;
+    font-size: 15px;
+}
+
+.accept {
+    background: #2ecc71;
+    color: white;
+}
+
+.reject {
+    background: #e74c3c;
+    color: white;
+}
+
+.empty {
+    margin-top: 80px;
+    text-align: center;
+    color: gray;
+    font-size: 20px;
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell Food | FoodConnect</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='sell_food.css') }}">
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: url('{{ url_for("static", filename="images/food_bg.jpg") }}') no-repeat center center fixed;
+        background-size: cover;
+        color: #333;
+    }
+
+    .overlay {
+        background-color: rgba(255, 255, 255, 0.95);
+        min-height: 100vh;
+        padding: 40px;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #ff5722;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 10px 12px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    button {
+        background-color: #ff5722;
+        color: white;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #e64a19;
+    }
+
+    .result {
+        margin-top: 25px;
+        padding: 15px;
+        background: #f1f1f1;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 18px;
+        color: #2e7d32;
+        font-weight: bold;
+    }
+
+    .status {
+        margin-top: 20px;
+        padding: 12px;
+        background-color: #ffe0b2;
+        border-radius: 8px;
+        font-weight: bold;
+        color: #bf360c;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="overlay">
+    <div class="container">
+        <h1>Sell Your Surplus Food</h1>
+
+        <form id="sellFoodForm" method="POST" action="{{ url_for('sell_food') }}">
+            <label for="foodType">Food Type:</label>
+            <select name="foodType" id="foodType" required>
+                <option value="">--Select--</option>
+                <option value="Rice">Rice</option>
+                <option value="Chapati">Chapati</option>
+                <option value="Idly">Idly</option>
+                <option value="CurdRice">CurdRice</option>
+                <option value="VegetableBiryani">VegetableBiryani</option>
+                <option value="Sambar">Sambar</option>
+                <option value="Poori">Poori</option>
+                <option value="Dosa">Dosa</option>
+                <option value="Bread">Bread</option>
+                <option value="Parotta">Parotta</option>
+                <option value="FriedRice">FriedRice</option>
+                <option value="Pongal">Pongal</option>
+                <option value="Noodles">Noodles</option>
+                <option value="ChickenBiryani">ChickenBiryani</option>
+                <option value="VegRoll">VegRoll</option>
+                <option value="ButterNaan">ButterNaan</option>
+                <option value="Puffs">Puffs</option>
+            </select>
+
+            <label for="quantity">Quantity (units):</label>
+            <input type="number" step="0.01" name="quantity" id="quantity" required>
+
+            <label for="freshnessHours">Freshness Hours:</label>
+            <input type="number" step="0.1" name="freshnessHours" id="freshnessHours" required>
+
+            <label for="shelfLifeHours">Shelf Life Hours:</label>
+            <input type="number" step="0.1" name="shelfLifeHours" id="shelfLifeHours" required>
+
+            <label for="demandLevel">Demand Level:</label>
+            <select name="demandLevel" id="demandLevel" required>
+                <option value="">--Select--</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label for="dayType">Day Type:</label>
+            <select name="dayType" id="dayType" required>
+                <option value="">--Select--</option>
+                <option value="Weekday">Weekday</option>
+                <option value="Weekend">Weekend</option>
+                <option value="Festival">Festival</option>
+            </select>
+
+            <label for="category">Category:</label>
+            <select name="category" id="category" required>
+                <option value="">--Select--</option>
+                <option value="Staple">Staple</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Curry">Curry</option>
+                <option value="NonVeg">NonVeg</option>
+            </select>
+
+            <button type="submit">Get Recommended Price</button>
+        </form>
+
+        {% if recommended_price %}
+        <div class="result">
+            Recommended Price: ₹ {{ recommended_price }} <br>
+            <form method="POST" action="{{ url_for('sell_food_confirm') }}">
+                <input type="hidden" name="predicted_price" value="{{ recommended_price }}">
+                <input type="hidden" name="food_type" value="{{ request.form['foodType'] }}">
+                <input type="hidden" name="quantity" value="{{ request.form['quantity'] }}">
+                <input type="hidden" name="freshnessHours" value="{{ request.form['freshnessHours'] }}">
+                <input type="hidden" name="shelfLifeHours" value="{{ request.form['shelfLifeHours'] }}">
+                <input type="hidden" name="demandLevel" value="{{ request.form['demandLevel'] }}">
+                <input type="hidden" name="dayType" value="{{ request.form['dayType'] }}">
+                <input type="hidden" name="category" value="{{ request.form['category'] }}">
+                <button type="submit">Sell Food</button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if delivery_status %}
+        <div class="status">
+            Latest Delivery Status: {{ delivery_status }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

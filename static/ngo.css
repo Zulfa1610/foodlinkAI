@@ -1,0 +1,166 @@
+/* ---------- General ---------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f6fa;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ---------- Heading ---------- */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #7f8c8d;
+    margin-bottom: 25px;
+}
+
+/* ---------- Form ---------- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #bdc3c7;
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.input-group i {
+    margin-right: 10px;
+    color: #3498db;
+}
+
+.input-group input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 16px;
+}
+
+.input-group:focus-within {
+    border-color: #2980b9;
+}
+
+/* ---------- Button ---------- */
+button {
+    background: #27ae60;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #219150;
+}
+
+/* ---------- Back Button ---------- */
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    color: #2c3e50;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    color: #27ae60;
+}
+
+/* ---------- Alerts ---------- */
+.success {
+    background-color: #2ecc71;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* ---------- Live Food List ---------- */
+.food-alerts {
+    margin-top: 30px;
+}
+
+.food-alerts h2 {
+    color: #e67e22;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#food-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.food-alert-card {
+    background: #f1c40f;
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: #2c3e50;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.food-alert-card div {
+    max-width: 70%;
+}
+
+.open-location-btn {
+    background: #e67e22;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.open-location-btn:hover {
+    background: #d35400;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    .food-alert-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .food-alert-card div {
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .open-location-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

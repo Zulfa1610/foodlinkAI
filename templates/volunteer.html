@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | Volunteer</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='volunteer.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Routing Machine -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+    <!-- Heatmap -->
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+    <style>
+        .heatmap-legend {
+            background: white;
+            padding: 10px; 
+            border-radius: 6px;
+            font-size: 14px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+        .heat-red { background:red; width:15px; height:15px; display:inline-block; }
+        .heat-yellow { background:yellow; width:15px; height:15px; display:inline-block; }
+        .heat-green { background:green; width:15px; height:15px; display:inline-block; }
+        .card { padding: 10px; margin: 10px 0; border-radius:6px; border:1px solid #ddd; background:#fafafa; }
+        .deliver-btn, .accept-btn { display:inline-block; padding:6px 12px; border-radius:4px; background:#28a745; color:white; text-decoration:none; margin-top:5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🚚 Volunteer Dashboard</h1>
+    <p class="subtitle">Manage deliveries, accept pickups, and share your live location.</p>
+
+    <!-- New Donations -->
+    <div id="new-donations">
+        <h2>🔥 New Food Available</h2>
+        <div id="donations-list">
+            {% for food in foods %}
+            <div class="card">
+                <p>🍛 {{ food.food_type }} • {{ food.quantity }}</p>
+                <p>📍 {{ food.location }}</p>
+                <p>⏱ Pickup: {{ food.pickup_time }}</p>
+                <p>📞 Donor: {{ food.donor_contact }}</p>
+                <form method="POST" action="/volunteer">
+                    <input type="hidden" name="food_id" value="{{ food.id }}">
+                    <button type="submit" class="accept-btn">Accept Pickup</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Assigned Deliveries -->
+    <h2>📦 My Assigned Deliveries</h2>
+    <div id="assigned-list">
+        {% for a in assigned %}
+        <div class="card assigned">
+            <p>🍛 {{ a.food_type }} • {{ a.quantity }}</p>
+            <p>📍 {{ a.location }}</p>
+            <p>⏱ Pickup: {{ a.pickup_time }}</p>
+            <a href="/volunteer?deliver_id={{ a.id }}" class="deliver-btn">Mark Delivered</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Live Location -->
+    <h2>🗺️ My Live Location</h2>
+    <div id="map" style="height: 300px; border-radius: 8px;"></div>
+
+    <!-- Route from Donor to You -->
+    <h2>🧭 Route from Donor to You</h2>
+    <div id="routeMap" style="height: 350px; border-radius: 8px;"></div>
+
+    <!-- Poverty Heatmap -->
+    <h2>🌍 Poverty Heatmap Across Districts</h2>
+    <div id="poverty-map" style="height: 400px; border-radius: 8px;"></div>
+
+    <a href="/home" class="back-btn"><i class="fa fa-arrow-left"></i> Back to Home</a>
+</div>
+
+<audio id="alertSound" src="{{ url_for('static', filename='sound/alert.mp3') }}"></audio>
+
+<!-- Volunteer JS -->
+<script src="{{ url_for('static', filename='volunteer.js') }}"></script>
+
+<script>
+navigator.geolocation.getCurrentPosition(function(pos) {
+    let vLat = pos.coords.latitude;
+    let vLng = pos.coords.longitude;
+
+    // Initialize your routeMap safely
+    let mapRoute = L.map('routeMap').setView([vLat, vLng], 14);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapRoute);
+
+    {% if assigned %}
+        {% set first_delivery = assigned[0] %}
+        {% if first_delivery.location %}
+            // You can fetch donor coords from backend if available
+            let donorLat = {{ first_delivery.latitude|default(10.7905) }};
+            let donorLng = {{ first_delivery.longitude|default(78.7048) }};
+
+            L.Routing.control({
+                waypoints: [
+                    L.latLng(donorLat, donorLng),
+                    L.latLng(vLat, vLng)
+                ],
+                routeWhileDragging: false
+            }).addTo(mapRoute);
+        {% endif %}
+    {% endif %}
+});
+</script>
+</body>
+</html>

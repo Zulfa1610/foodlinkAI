@@ -1,0 +1,101 @@
+/* ---------- Background ---------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') 
+        no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Login Container ---------- */
+.login-container {
+    width: 420px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Title ---------- */
+.login-container h2 {
+    color: #080707;
+    font-size: 28px;
+    margin-bottom: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ---------- Input Fields ---------- */
+.input-group {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    color: #030303;
+    font-size: 15px;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 500;
+}
+
+.input-group input, 
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.25);
+    color: #170e0e;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input::placeholder {
+    color: #e9e9e9;
+}
+
+.input-group input:focus, 
+.input-group select:focus {
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- Login Button ---------- */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #ff5722;
+    color: #0d0202;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #e64a19;
+    transform: translateY(-2px);
+}
+
+/* ---------- Error Message ---------- */
+.error {
+    margin-top: 12px;
+    color: #ff0000;
+    font-size: 14px;
+    font-weight: bold;
+}

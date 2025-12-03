@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect | NGO Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='ngo.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🏥 NGO Dashboard</h1>
+    <p class="subtitle">Post your food requirements to get donations.</p>
+
+    {% if success %}
+        <div class="success">{{ success }}</div>
+    {% endif %}
+
+    <!-- Requirement Form -->
+    <form method="POST">
+        <div class="input-group">
+            <i class="fa fa-phone"></i>
+            <input type="text" name="contact" placeholder="Contact Number" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-map-marker-alt"></i>
+            <input type="text" name="location" placeholder="Location" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-utensils"></i>
+            <input type="text" name="required_food" placeholder="Food Required" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-users"></i>
+            <input type="number" name="people_count" placeholder="People Count" min="1" required>
+        </div>
+
+        <button type="submit">Post Requirement</button>
+    </form>
+
+    <a href="/home" class="back-btn"><i class="fa fa-arrow-left"></i> Back to Home</a>
+
+    <!-- Live Food Alerts -->
+    <section class="food-alerts">
+        <h2>🍲 Available Donations Near You</h2>
+        <div id="food-list">
+            <p>Loading food alerts...</p>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function loadFoodAlerts() {
+        fetch('/api/ngo_food_alerts')
+            .then(response => response.json())
+            .then(data => {
+                const foodList = document.getElementById('food-list');
+                foodList.innerHTML = '';
+
+                if (data.foods.length === 0) {
+                    foodList.innerHTML = '<p>No available donations at the moment.</p>';
+                    return;
+                }
+
+                data.foods.forEach(food => {
+                    const card = document.createElement('div');
+                    card.className = 'food-alert-card';
+
+                    card.innerHTML = `
+                        <div>
+                            <strong>${food.food_type}</strong> (${food.quantity})<br>
+                            Location: ${food.location}<br>
+                            Pickup Time: ${food.pickup_time}<br>
+                            Donor Contact: ${food.donor_contact}<br>
+                            Notes: ${food.notes || 'N/A'}
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(food.location)}" target="_blank" class="open-location-btn">
+                            Open Location
+                        </a>
+                    `;
+                    foodList.appendChild(card);
+                });
+            })
+            .catch(err => {
+                const foodList = document.getElementById('food-list');
+                foodList.innerHTML = '<p>Error loading food alerts.</p>';
+                console.error(err);
+            });
+    }
+
+    // Load alerts immediately
+    loadFoodAlerts();
+
+    // Refresh alerts every 30 seconds
+    setInterval(loadFoodAlerts, 30000);
+</script>
+
+</body>
+</html>
